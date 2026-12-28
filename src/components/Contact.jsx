@@ -39,7 +39,7 @@ function FieldError({ id, message }) {
 const linkStyle = { color: 'var(--color-accent-ink)', textDecoration: 'underline', textUnderlineOffset: 4, display: 'inline-flex', alignItems: 'center', minHeight: 44 }
 
 export default function Contact() {
-  const [context, setContext] = useState(getRequestContext)
+  const [context, setContext] = useState('')
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [errors, setErrors] = useState({})
   const successRef = useRef(null)
@@ -57,7 +57,11 @@ export default function Contact() {
   })
 
 
-  useEffect(() => subscribeRequestContext(setContext), [])
+  // Erst nach dem Laden lesen: Das vorgerenderte HTML kennt den Kontext (sessionStorage) nicht
+  useEffect(() => {
+    setContext(getRequestContext())
+    return subscribeRequestContext(setContext)
+  }, [])
 
   const onSubmit = async (e) => {
     e.preventDefault()

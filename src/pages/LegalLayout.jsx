@@ -20,7 +20,7 @@ export default function LegalLayout({ title, lastUpdated, children }) {
             Zur Startseite
           </Link>
 
-          <h1 className="font-display" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.15, marginBottom: 12 }}>
+          <h1 className="font-display" style={{ fontSize: 'max(min(8.2vw, 2rem), min(4vw, 3rem))', lineHeight: 1.15, marginBottom: 12 }}>
             {title}
           </h1>
           {lastUpdated && (

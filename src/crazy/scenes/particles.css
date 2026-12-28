@@ -1,0 +1,66 @@
+/* Particles: Alpennacht in dunklem Petrol. Die Bühne klebt, die Texte rasten per CSS nacheinander ein,
+   das Skript blendet sie nur. Ohne Skript bleiben alle Texte lesbar. */
+.cz-particles {
+  --slot: 17lvh;
+  height: 430lvh;
+  background: #04161d;
+  color: #F2FBFB;
+  touch-action: pan-y;
+}
+.cz-particles-stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+  background: linear-gradient(#020e13, #041a21);
+}
+.cz-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: cz-particles-in 700ms ease both;
+}
+@keyframes cz-particles-in { from { opacity: 0; } }
+
+.cz-particles-copy {
+  position: absolute;
+  inset: var(--slot) 0 0;
+  pointer-events: none;
+}
+/* Anteile am Scrollweg (330lvh), siehe MORPH in engine.js */
+.cz-particles-leg:nth-child(1) { height: 80lvh; }
+.cz-particles-leg:nth-child(2) { height: 110lvh; }
+.cz-particles-leg:nth-child(3) { height: 110lvh; }
+.cz-particles-leg:nth-child(4) { height: calc(130lvh - var(--slot)); }
+.cz-particles-step { position: sticky; top: var(--slot); }
+.cz-particles-title { max-width: 6.2em; font-size: clamp(2.75rem, 6.7vw, 7.25rem); }
+.cz-particles-text { margin-top: clamp(14px, 2vw, 28px); color: #C4DEE2; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  .cz-particles { --slot: max(88px, 11lvh); }
+  .cz-particles-title { font-size: clamp(2.5rem, 12.4vw, 6.5rem); }
+  .cz-particles-text { max-width: 30ch; }
+}
+
+/* Telefon quer: Text bleibt im Himmel */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .cz-particles { --slot: 76px; }
+  .cz-particles-title { font-size: 2.25rem; }
+  .cz-particles-text { margin-top: 10px; }
+}
+
+/* Kein WebGL: gepunktetes Gebirge, nur mit CSS gezeichnet */
+.cz-particles-stage[data-failed] .cz-particles-canvas { display: none; }
+.cz-particles-stage[data-failed]::before,
+.cz-particles-stage[data-failed]::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: radial-gradient(circle, #2F7A8A 1.2px, transparent 1.7px) 0 0 / 8px 8px;
+  clip-path: polygon(0 62%, 14% 44%, 24% 58%, 38% 34%, 52% 56%, 66% 30%, 84% 52%, 100% 36%, 100% 100%, 0 100%);
+}
+.cz-particles-stage[data-failed]::after {
+  background: radial-gradient(circle, #E8F7F8 1.4px, transparent 1.9px) 0 0 / 7px 7px;
+  clip-path: polygon(34% 100%, 58% 44%, 72% 0, 78% 22%, 84% 32%, 100% 74%, 100% 100%, 70% 100%, 76% 52%, 70% 40%, 62% 66%, 56% 100%);
+}

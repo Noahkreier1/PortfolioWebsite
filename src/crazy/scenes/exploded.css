@@ -1,0 +1,135 @@
+/* Exploded: eine echte Seite, in Schichten zerlegt. Alles CSS-3D, kein Bild. */
+.cz-exploded { background: #FFB90F; color: #14110D; height: 400lvh; }
+.cz-exploded-stage {
+  position: sticky; top: 0; height: 100lvh; overflow: hidden;
+  background: #FFB90F;
+}
+.cz-exploded-copy { position: absolute; inset: 92px 0 auto; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.cz-exploded-copy .cz-title { white-space: nowrap; font-size: clamp(2.75rem, min(7.4vw, 13svh), 7.5rem); }
+.cz-exploded-copy .cz-text { padding-bottom: 0.4em; max-width: 38ch; font-weight: 500; }
+
+/* Kein overflow, filter oder opacity auf Kamera und Modell: sonst fällt das 3D in Safari flach */
+.cz-exploded-camera { position: absolute; inset: 0; perspective: max(1500px, 170vw); perspective-origin: 50% 50%; pointer-events: none; }
+.cz-exploded-model {
+  --u: min(0.066vw, 0.082svh);
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: translateY(12svh);
+  user-select: none; -webkit-user-select: none;
+}
+.cz-exploded-plane { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cz-exploded-plane.is-shadow { opacity: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cz-exploded-back { transform: translateZ(-1px) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cz-exploded-mark { width: calc(var(--u) * 340); color: #FFB90F; --color-text: #FFB90F; }
+.cz-exploded-mark svg { display: block; width: 100%; height: auto; }
+.cz-exploded-plane.is-shadow[data-shadow="0"] { opacity: 1; }
+.cz-exploded [data-page], .cz-exploded [data-inside], .cz-exploded [data-box], .cz-exploded-item { position: absolute; left: 0; top: 0; }
+.cz-exploded-item { transform-origin: 0 0; white-space: nowrap; }
+
+.cz-exploded-pane {
+  /* Flach und mit echtem Rahmen: Verlauf und Innenschatten halbieren in Firefox die Bildrate */
+  background: rgb(255 255 255 / 0.15);
+  box-sizing: border-box;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  opacity: 0;
+}
+
+/* Rahmen */
+.cz-exploded-frame { background: #14110D; box-shadow: inset 0 0 0 calc(var(--u) * 2) #3A332B; }
+/* Weiche Schatten sind gemalt statt mit filter: blur gerechnet: das drückt Safari auf unter 20 Bilder pro Sekunde */
+.cz-exploded-ground::before { content: ''; position: absolute; inset: calc(var(--u) * 48); background: rgb(120 58 0 / 0.62); box-shadow: 0 0 calc(var(--u) * 52) calc(var(--u) * 48) rgb(120 58 0 / 0.62); }
+.cz-exploded-bar { width: calc(var(--u) * 1200); height: calc(var(--u) * 44); display: flex; align-items: center; gap: calc(var(--u) * 9); padding-left: calc(var(--u) * 16); }
+.cz-exploded-bar i { width: calc(var(--u) * 13); height: calc(var(--u) * 13); border-radius: 50%; background: #5C5247; }
+.cz-exploded-bar i:first-child { background: var(--cz-red); }
+.cz-exploded-bar span { margin-left: calc(var(--u) * 18); padding: calc(var(--u) * 4) calc(var(--u) * 18); border-radius: 99px; background: #2B251F; color: #E9DFD0; font-size: calc(var(--u) * 15); line-height: 1.4; }
+
+/* Farbe und Raster */
+.cz-exploded-color { background: #11604B; }
+.cz-exploded-raster { overflow: hidden; opacity: 0; box-shadow: inset 0 0 0 2px #FFEFD0; }
+.cz-exploded-raster > div { position: absolute; inset: 0 calc(var(--u) * 22); display: flex; gap: calc(var(--u) * 16); }
+.cz-exploded-raster i { flex: 1; background: rgb(255 239 208 / 0.24); box-shadow: inset 2px 0 #FFEFD0, inset -2px 0 #FFEFD0; }
+.cz-exploded-raster [data-grid="slim"] { opacity: 0; }
+
+/* Bilder */
+.cz-exploded-clip { overflow: hidden; }
+.cz-exploded-sun { width: calc(var(--u) * 400); height: calc(var(--u) * 400); border-radius: 50%; background: #F0442B; }
+.cz-exploded-land { display: block; width: calc(var(--u) * 1200); height: calc(var(--u) * 420); }
+.cz-exploded-loaf { display: block; width: calc(var(--u) * 540); height: calc(var(--u) * 330); overflow: visible; }
+.cz-exploded-loafshade { width: calc(var(--u) * 500); height: calc(var(--u) * 200); margin: calc(var(--u) * 90) calc(var(--u) * 20); border-radius: 50%; }
+.cz-exploded-loafshade { position: relative; }
+.is-shadow .cz-exploded-sun, .is-shadow .cz-exploded-badge { background: none; }
+.is-shadow .cz-exploded-sun::before, .cz-exploded-loafshade::before, .is-shadow .cz-exploded-badge::before {
+  content: ''; position: absolute; inset: calc(var(--u) * -44);
+  background: radial-gradient(closest-side, rgb(50 26 0 / 0.42) 62%, rgb(50 26 0 / 0.36) 72%, rgb(50 26 0 / 0.21) 82%, rgb(50 26 0 / 0.06) 92%, transparent);
+}
+.is-shadow .cz-exploded-badge::before {
+  inset: calc(var(--u) * -24);
+  background: radial-gradient(closest-side, rgb(50 26 0 / 0.42) 48%, rgb(50 26 0 / 0.35) 61%, rgb(50 26 0 / 0.21) 74%, rgb(50 26 0 / 0.07) 87%, transparent);
+}
+.cz-exploded-steam path { animation: cz-exploded-steam 3.6s ease-in-out infinite; }
+.cz-exploded-steam path:nth-child(2) { animation-delay: -1.2s; }
+.cz-exploded-steam path:nth-child(3) { animation-delay: -2.4s; }
+@keyframes cz-exploded-steam {
+  0% { transform: translateY(16px); opacity: 0; }
+  45% { opacity: 0.85; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+
+/* Schrift */
+.cz-exploded-word { font-family: var(--font-display); font-variation-settings: 'wght' 700; font-size: calc(var(--u) * 238); line-height: 1; letter-spacing: -0.055em; color: #FFEFD0; }
+.is-shadow .cz-exploded-word { color: transparent; text-shadow: 0 0 calc(var(--u) * 20) rgb(50 26 0 / 0.55); }
+.cz-exploded-name { font-family: var(--font-display); font-variation-settings: 'wght' 700; font-size: calc(var(--u) * 30); line-height: 1.2; letter-spacing: -0.03em; color: #FFEFD0; }
+.cz-exploded-links { display: flex; gap: calc(var(--u) * 34); font-size: calc(var(--u) * 18); line-height: 1.4; font-weight: 500; color: #FFEFD0; }
+.cz-exploded-lead { font-size: calc(var(--u) * 24); line-height: 1.36; font-weight: 500; color: #FFEFD0; }
+
+/* Knöpfe */
+.cz-exploded-cta { padding: calc(var(--u) * 19) calc(var(--u) * 32); border-radius: 99px; background: var(--cz-red); color: #fff; font-size: calc(var(--u) * 21); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+.cz-exploded-navcta { padding: calc(var(--u) * 12) calc(var(--u) * 24); border-radius: 99px; background: #FFEFD0; color: #0A3B2F; font-size: calc(var(--u) * 17); line-height: 1.25; font-weight: 600; }
+.cz-exploded-badge { width: calc(var(--u) * 138); height: calc(var(--u) * 138); border-radius: 50%; background: #FFEFD0; color: #0A3B2F; display: grid; place-items: center; text-align: center; font-size: calc(var(--u) * 20); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.cz-exploded-badge span { transform: rotate(-10deg); }
+.cz-exploded-burger { width: calc(var(--u) * 50); height: calc(var(--u) * 50); border-radius: 50%; background: #FFEFD0; }
+.cz-exploded-burger i { position: absolute; left: 30%; width: 40%; height: calc(var(--u) * 3); background: #0A3B2F; top: 41%; }
+.cz-exploded-burger i + i { top: 54%; }
+.cz-exploded-island { width: calc(var(--u) * 120); height: calc(var(--u) * 34); border-radius: 99px; background: #14110D; }
+.is-shadow .cz-exploded-cta, .is-shadow .cz-exploded-navcta { color: transparent; background: none; }
+.is-shadow .cz-exploded-cta::before, .is-shadow .cz-exploded-navcta::before { content: ''; position: absolute; inset: calc(var(--u) * 17); border-radius: 99px; background: rgb(50 26 0 / 0.42); box-shadow: 0 0 calc(var(--u) * 24) calc(var(--u) * 17) rgb(50 26 0 / 0.42); }
+
+/* Licht und Bewegung */
+.cz-exploded-light { background: linear-gradient(112deg, transparent 34%, rgb(255 246 220 / 0.5) 34.2%, rgb(255 246 220 / 0.28) 52%, transparent 52.2%, transparent 57%, rgb(255 246 220 / 0.4) 57.2%, rgb(255 246 220 / 0.2) 68%, transparent 68.2%); }
+.cz-exploded-trail { display: block; width: calc(var(--u) * 1200); height: calc(var(--u) * 750); opacity: 0; stroke: #14110D; }
+.cz-exploded-cursor { display: block; width: calc(var(--u) * 58); height: calc(var(--u) * 65); }
+.cz-exploded [data-ring] { position: absolute; left: calc(var(--u) * -52); top: calc(var(--u) * -52); width: calc(var(--u) * 120); height: calc(var(--u) * 120); border-radius: 50%; border: calc(var(--u) * 5) solid #fff; opacity: 0; }
+
+/* Beschriftung */
+.cz-exploded-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cz-exploded-lines line { stroke: #14110D; stroke-width: 1.25; }
+.cz-exploded-lines [data-axis] { opacity: 0; }
+.cz-exploded-lines g { opacity: 0; }
+.cz-exploded-lines circle { fill: #14110D; }
+.cz-exploded-labels { position: absolute; inset: 0; pointer-events: none; }
+.cz-exploded-labels span { position: absolute; left: 0; top: 0; opacity: 0; font-family: var(--font-display); font-variation-settings: 'wght' 600; font-size: clamp(15px, 1.5vw, 22px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+
+.cz-exploded-end {
+  position: absolute; left: 3.5vw; top: 50%; margin: -0.5em 0 0; opacity: 0;
+  font-family: var(--font-display); font-variation-settings: 'wght' 700; font-size: min(24vw, 60svh); line-height: 1; letter-spacing: -0.04em;
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .cz-exploded-copy { inset: 88px 0 auto; display: block; }
+  .cz-exploded-copy .cz-title { white-space: normal; }
+  .cz-exploded-copy .cz-text { margin-top: 14px; padding: 0; }
+  .cz-exploded-end { left: 0; right: 0; top: 76px; margin: 0; text-align: center; font-size: min(38vw, 22svh); }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 95/100) {
+  .cz-exploded-labels span { font-size: 13px; }
+  .cz-exploded-copy { inset-block-start: 74px; align-items: center; }
+  .cz-exploded-copy .cz-title { font-size: 2.25rem; }
+  .cz-exploded-copy .cz-text { font-size: 14px; line-height: 1.35; padding: 0; }
+}
+.cz-exploded-still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cz-exploded-moving { display: none; }
+  .cz-exploded-still { display: inline; }
+  .cz-exploded { height: 100lvh; }
+  .cz-exploded-steam path { animation: none; opacity: 0.6; }
+}

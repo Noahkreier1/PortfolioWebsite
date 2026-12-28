@@ -323,14 +323,14 @@ export default function Pricing() {
                 boxShadow: '0 8px 24px rgba(20,17,13,0.18)',
               }}
             >
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
                 <span className="font-display" style={{ fontSize: 18, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                   {formatCHF(lo)} – {formatCHF(hi).replace('CHF ', '')}
                 </span>
-                <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{priceNote}</span>
-                {modules.maintenance && <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{maintNote}</span>}
+                <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: 'tabular-nums', textWrap: 'balance' }}>{priceNote}</span>
+                {modules.maintenance && <span style={{ fontSize: 12, opacity: 0.8, fontVariantNumeric: 'tabular-nums' }}>{maintNote}</span>}
               </span>
-              <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: 'nowrap' }}>Anfragen →</span>
+              <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: 'nowrap', flexShrink: 0 }}>Anfragen →</span>
             </a>
           </div>
 

@@ -1,0 +1,67 @@
+/* Fluid: die Bühne klebt kurz, damit Zeit zum Rühren bleibt */
+.cz-fluid { height: 130lvh; background: var(--cz-ink); color: #fff; }
+.cz-fluid-stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  min-height: 440px;
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cz-fluid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cz-fluid-body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(84px, 11svh, 120px) max(28px, 4svh);
+}
+.cz-fluid-title {
+  margin: auto 0;
+  font-size: min(25vw, 39svh);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-wrap: nowrap;
+}
+.cz-fluid-title > span { display: block; }
+.cz-fluid-title > span + span { text-align: right; }
+.cz-fluid-copy { max-width: none; font-weight: 500; }
+.cz-fluid-still { display: none; }
+
+/* Sobald das erste Bild steht, übernimmt die Leinwand die Buchstaben */
+.cz-fluid-stage[data-ready]:not([data-failed]) .cz-fluid-title { color: transparent; }
+
+@media (max-width: 640px), (max-aspect-ratio: 3/4) {
+  .cz-fluid-title { font-size: min(29.5vw, 21svh); line-height: 0.9; }
+  .cz-fluid-title > span > span { display: block; }
+  .cz-fluid-title > span > span:first-child { text-align: left; }
+  .cz-fluid-copy { max-width: 30ch; text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cz-fluid { height: 100lvh; min-height: 440px; }
+  .cz-fluid-move { display: none; }
+  .cz-fluid-still { display: inline; }
+}
+
+/* Ohne WebGL: gegossene Farbflächen */
+.cz-fluid-stage[data-failed] .cz-fluid-canvas { display: none; }
+.cz-fluid-stage[data-failed] {
+  background:
+    radial-gradient(58% 70% at 88% 4%, #DA291C 0 62%, #7d130c 62.4% 66%, transparent 66.4%),
+    radial-gradient(44% 58% at 4% 104%, #B92015 0 60%, #13246e 60.4% 74%, transparent 74.4%),
+    var(--cz-ink);
+}
+.cz-fluid-stage[data-failed] .cz-fluid-move { display: none; }
+.cz-fluid-stage[data-failed] .cz-fluid-still { display: inline; }
+
+/* Telefon quer: Titel unter der Kopfzeile */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .cz-fluid-stage { min-height: 300px; }
+  .cz-fluid-body { padding-block: 66px 18px; }
+  .cz-fluid-title { font-size: min(24vw, 33svh); }
+}

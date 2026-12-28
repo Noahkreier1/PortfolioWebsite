@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { COMPANY } from '../data/company'
-import { Wordmark } from './Navbar'
+import Logo from './Logo'
 import { handleLogoClick } from '../lib/scrollToTop'
 
 const navLinks = [
@@ -41,7 +41,7 @@ export default function Footer() {
               onClick={(e) => handleLogoClick(e, pathname)}
               style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, minWidth: 44, marginBottom: 8 }}
             >
-              <Wordmark size={20} />
+              <Logo height={34} />
             </Link>
             <p style={{ fontSize: 15, color: 'var(--color-text-muted)', lineHeight: 1.7 }}>
               Webseiten für Schweizer KMU, aus Winterthur.
@@ -69,7 +69,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ marginTop: 64, fontSize: 13, color: 'var(--color-text-faint)' }}>
-          <span>© {new Date().getFullYear()} {COMPANY.brand}</span>
+          {/* Jahr steht beim Vorrendern fest; React aktualisiert es im Browser ohne Warnung */}
+          <span suppressHydrationWarning>{`© ${new Date().getFullYear()} ${COMPANY.brand}`}</span>
           <span>Winterthur, Schweiz</span>
         </div>
       </div>

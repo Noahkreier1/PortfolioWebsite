@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run build",
   "redirects": [
     {
       "source": "/playground",
@@ -21,6 +22,30 @@
     {
       "source": "/playground/",
       "destination": "/playground/index.html"
+    },
+    {
+      "source": "/referenzen/inspireday",
+      "destination": "/referenzen/inspireday.html"
+    },
+    {
+      "source": "/website-check",
+      "destination": "/website-check.html"
+    },
+    {
+      "source": "/crazy-mode",
+      "destination": "/crazy-mode.html"
+    },
+    {
+      "source": "/impressum",
+      "destination": "/impressum.html"
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "/datenschutz.html"
+    },
+    {
+      "source": "/agb",
+      "destination": "/agb.html"
     },
     {
       "source": "/(.*)",

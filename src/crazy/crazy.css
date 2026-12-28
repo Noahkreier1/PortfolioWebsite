@@ -1,0 +1,93 @@
+.cz {
+  --cz-red: #DA291C;
+  --cz-ink: #0B0A09;
+  --cz-paper: #F4F3EF;
+  background: var(--cz-ink);
+  color: #fff;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+.cz section { position: relative; overflow: clip; }
+/* Beim Überziehen am Seitenrand bleibt es rot statt weiss (Regel steht nur auf dieser Seite im Dokument) */
+html, body { background: #DA291C; }
+/* Höhe der einklappbaren Browserleiste auf dem Handy, sonst 0 */
+.cz { --cz-bar: calc(100lvh - 100svh); }
+
+.cz-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+/* Finger: Jede Welt rastet ein, ein Wisch führt höchstens zur nächsten. In Welten, die höher als der Bildschirm
+   sind, lässt sich dazwischen frei scrollen; die Partikel gehen Bild für Bild (Stops). */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y mandatory; scroll-padding-top: 0; } /* Die Grundseite rechnet sonst ihre Kopfzeile ein */
+  .cz section:not(.cz-particles), .cz-stop { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+
+/* Übergang: Die alte Welt bleibt beim Verlassen etwas zurück, die neue schiebt sich darüber.
+   Läuft ohne Skript auf dem Compositor; ältere Browser scrollen einfach normal. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cz section { view-timeline: --cz-world block; }
+    .cz-opening-stage, .cz-fluid-stage, .cz-particles-stage, .cz-particles-copy, .cz-gravity-stage, .cz-exploded-stage {
+      animation: cz-leave linear both;
+      animation-timeline: --cz-world;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes cz-leave { to { transform: translateY(38lvh); } }
+
+/* Texte steigen ein, sobald ihre Welt im Bild ist. Ohne Skript stehen sie einfach da. */
+@media (prefers-reduced-motion: no-preference) {
+  .cz-rise { transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease; transition-delay: calc(var(--i, 0) * 80ms); }
+  .cz[data-live] section:not([data-seen]) .cz-rise { opacity: 0; transform: translateY(56px); transition: none; }
+}
+.cz canvas { display: block; }
+
+/* Titel einer Welt: für alle Szenen gleich */
+.cz-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wght' 600;
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.cz-text {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.cz-pad { padding-inline: max(24px, 4vw); }
+
+/* Kopfzeile: nur Logo und Rückweg, Farbe folgt der Welt darunter */
+.cz-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  --color-text: #fff;
+  color: #fff;
+  transition: color 300ms ease;
+}
+.cz-head svg { transition: color 300ms ease; }
+.cz-head[data-tone="dark"] { --color-text: #0B0A09; color: #0B0A09; }
+.cz-head a { pointer-events: auto; min-height: 44px; display: inline-flex; align-items: center; }
+.cz-back {
+  gap: 8px;
+  white-space: nowrap;
+  padding-inline: 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease;
+}
+.cz-back:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .cz-back:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+.cz a:focus-visible, .cz button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 359px) { .cz-back { padding-inline: 12px; font-size: 13px; } }

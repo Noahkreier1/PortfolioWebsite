@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { handleLogoClick } from '../lib/scrollToTop'
+import Logo from './Logo'
 
 const links = [
   { label: 'Referenzen', anchor: '#work' },
@@ -10,17 +11,6 @@ const links = [
   { label: 'Über uns', anchor: '#about' },
   { label: 'FAQ', anchor: '#faq' },
 ]
-
-/* Wortmarke: Inter Tight 600, Kleinschrift, Laufweite −0.02 em.
-   Bewusst enger als der Fliesstext, aber offener als die Headlines (−0.025 em),
-   damit „r i“ und „i o“ nicht ineinanderlaufen. */
-export function Wordmark({ size = 17 }) {
-  return (
-    <span className="font-display" style={{ fontSize: size, color: 'var(--color-text)', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
-      zurio
-    </span>
-  )
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -104,10 +94,10 @@ export default function Navbar() {
           style={{ minHeight: 44, minWidth: 44 }}
           onClick={(e) => { setMenuOpen(false); handleLogoClick(e, pathname) }}
         >
-          <Wordmark />
+          <Logo />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
           {links.map((l) => (
             <a key={l.label} href={navHref(l.anchor)} className="nav-link">{l.label}</a>
           ))}
@@ -119,6 +109,7 @@ export default function Navbar() {
           >
             Website-Check
           </Link>
+          <Link to="/crazy-mode" className="nav-crazy pressable">Crazy Mode</Link>
         </div>
 
         <div className="flex items-center gap-3">
@@ -183,6 +174,9 @@ export default function Navbar() {
                 ))}
                 <Link to="/website-check" onClick={closeMenu} className="font-display" style={{ fontSize: 26, color: 'var(--color-text)', paddingBlock: 10 }}>
                   Website-Check
+                </Link>
+                <Link to="/crazy-mode" onClick={closeMenu} className="font-display" style={{ fontSize: 26, color: 'var(--color-accent-ink)', paddingBlock: 10 }}>
+                  Crazy Mode
                 </Link>
               </div>
               <div className="flex flex-col gap-4" style={{ paddingTop: 32 }}>
