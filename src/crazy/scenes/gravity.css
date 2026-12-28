@@ -1,14 +1,14 @@
 /* Gravity: flaches Schweizer Plakat, bewusst ohne Tiefe */
 .cz-gravity {
   --cz-gravity-ground: #FFB3C7;
-  height: 140lvh;
+  height: calc(var(--lvh) * 140);
   background: var(--cz-gravity-ground);
   color: var(--cz-ink);
 }
 .cz-gravity-stage {
   position: sticky;
   top: 0;
-  height: 100lvh;
+  height: calc(var(--lvh) * 100);
   min-height: 340px;
   overflow: hidden;
 }

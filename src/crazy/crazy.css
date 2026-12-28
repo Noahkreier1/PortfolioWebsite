@@ -1,4 +1,5 @@
 .cz {
+  --lvh: 1lvh; /* auf dem Handy hält CrazyMode.jsx den Wert fest */
   --cz-red: #DA291C;
   --cz-ink: #0B0A09;
   --cz-paper: #F4F3EF;
@@ -11,7 +12,7 @@
 /* Beim Überziehen am Seitenrand bleibt es rot statt weiss (Regel steht nur auf dieser Seite im Dokument) */
 html, body { background: #DA291C; }
 /* Höhe der einklappbaren Browserleiste auf dem Handy, sonst 0 */
-.cz { --cz-bar: calc(100lvh - 100svh); }
+.cz { --cz-bar: calc(calc(var(--lvh) * 100) - 100svh); }
 
 .cz-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
 /* Finger: Jede Welt rastet ein, ein Wisch führt höchstens zur nächsten. In Welten, die höher als der Bildschirm
@@ -22,9 +23,9 @@ html, body { background: #DA291C; }
 }
 
 /* Übergang: Die alte Welt bleibt beim Verlassen etwas zurück, die neue schiebt sich darüber.
-   Läuft ohne Skript auf dem Compositor; ältere Browser scrollen einfach normal. */
+   Nur mit Maus und Trackpad: Auf dem Handy läuft das nicht überall synchron zum Finger und zittert. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (pointer: fine) {
     .cz section { view-timeline: --cz-world block; }
     .cz-opening-stage, .cz-fluid-stage, .cz-particles-stage, .cz-particles-copy, .cz-gravity-stage, .cz-exploded-stage {
       animation: cz-leave linear both;
@@ -33,7 +34,7 @@ html, body { background: #DA291C; }
     }
   }
 }
-@keyframes cz-leave { to { transform: translateY(38lvh); } }
+@keyframes cz-leave { to { transform: translateY(calc(var(--lvh) * 38)); } }
 
 /* Texte steigen ein, sobald ihre Welt im Bild ist. Ohne Skript stehen sie einfach da. */
 @media (prefers-reduced-motion: no-preference) {

@@ -1,7 +1,7 @@
 /* Exploded: eine echte Seite, in Schichten zerlegt. Alles CSS-3D, kein Bild. */
-.cz-exploded { background: #FFB90F; color: #14110D; height: 400lvh; }
+.cz-exploded { background: #FFB90F; color: #14110D; height: calc(var(--lvh) * 400); }
 .cz-exploded-stage {
-  position: sticky; top: 0; height: 100lvh; overflow: hidden;
+  position: sticky; top: 0; height: calc(var(--lvh) * 100); overflow: hidden;
   background: #FFB90F;
 }
 .cz-exploded-copy { position: absolute; inset: 92px 0 auto; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
@@ -130,6 +130,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cz-exploded-moving { display: none; }
   .cz-exploded-still { display: inline; }
-  .cz-exploded { height: 100lvh; }
+  .cz-exploded { height: calc(var(--lvh) * 100); }
   .cz-exploded-steam path { animation: none; opacity: 0.6; }
 }

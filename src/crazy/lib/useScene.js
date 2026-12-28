@@ -25,6 +25,8 @@ export function useScene(ref, setup, ahead = '60%') {
     let visible = false
     let started = false
     let hurry = null
+    let build = 0 // zählt Aufbauten: Ein überholter Aufbau räumt sich selbst weg
+    let rescues = 0
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const coarse = window.matchMedia('(pointer: coarse)').matches
     const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2)
@@ -49,32 +51,62 @@ export function useScene(ref, setup, ahead = '60%') {
 
     const start = async () => {
       started = true
+      const mine = ++build
       const before = line
       let free
       line = new Promise((r) => { free = r })
       // Wer schon im Bild ist, wartet nicht
       await Promise.race([before, new Promise((r) => { hurry = r; if (visible) r() })])
-      if (dead) { free(); return }
+      if (dead || mine !== build) { free(); return }
       try {
         const made = await setup({ el, reduced: motion.matches, coarse, dpr })
-        if (dead) { made?.destroy?.(); return }
+        if (dead || mine !== build) { made?.destroy?.(); free(); return }
         scene = made
         scene?.resize?.(el.clientWidth, el.clientHeight)
         wake(); once()
-      } catch (err) { if (!dead) fail(err) }
+      } catch (err) { if (!dead && mine === build) fail(err) }
       setTimeout(free, GAP)
     }
+    /* Handys nehmen Seiten den Grafikspeicher weg (App-Wechsel, viele Tabs). Dann die Szene frisch aufbauen,
+       aber erst, wenn der Tab wieder vorne ist, und höchstens ein paar Mal. */
+    const revive = () => {
+      if (dead || document.hidden || !lost) return
+      lost = false
+      delete el.dataset.failed
+      start()
+    }
+    let lost = false
+    const onLost = (e) => {
+      if (dead || lost || !el.contains(e.target)) return
+      e.stopPropagation() // Die Szene selbst soll nicht noch auf Ersatzbild schalten
+      build++; stop()
+      const old = scene
+      scene = null
+      try { old?.destroy?.() } catch { /* Der Kontext ist ohnehin weg */ }
+      el.querySelectorAll('canvas').forEach((c) => c === e.target && c.remove())
+      delete el.dataset.ready
+      if (++rescues > 4) { el.dataset.failed = 'true'; return }
+      lost = true
+      setTimeout(revive, 250)
+    }
+    el.addEventListener('webglcontextlost', onLost, true)
     // Erst kurz vor dem Sichtbarwerden aufbauen
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) start() }, { rootMargin: `${ahead} 0px` })
     const view = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { hurry?.(); scene?.enter?.(); wake(); once() } else stop() }, { rootMargin: '-1px 0px' }) // bloss angrenzend zählt nicht als sichtbar
-    const ro = new ResizeObserver(() => { if (scene) { scene.resize?.(el.clientWidth, el.clientHeight); once() } })
+    const ro = new ResizeObserver(() => { 
+      if (!scene) return
+      scene.resize?.(el.clientWidth, el.clientHeight)
+      // Eine neue Grösse leert die Leinwand: noch im selben Bild neu zeichnen, sonst blitzt es
+      if (visible && !motion.matches) draw(performance.now()); else once()
+    })
     near.observe(el); view.observe(el); ro.observe(el)
-    const onVis = () => (document.hidden ? stop() : wake())
+    const onVis = () => { if (document.hidden) stop(); else { revive(); wake() } }
     document.addEventListener('visibilitychange', onVis)
     window.addEventListener('scroll', once, { passive: true })
     motion.addEventListener('change', wake)
     return () => {
       dead = true
+      el.removeEventListener('webglcontextlost', onLost, true)
       stop(); near.disconnect(); view.disconnect(); ro.disconnect()
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('scroll', once)

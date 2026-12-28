@@ -234,6 +234,12 @@ button:focus-visible,
   .nav-crazy:hover { background: var(--color-text); color: var(--color-bg); }
 }
 
+/* ─── Logo-Linien in der Mitte der Startseite ─── */
+
+.logo-band { position: relative; height: clamp(260px, 38vw, 600px); overflow: hidden; background: var(--color-accent); }
+.logo-band-stage { position: absolute; inset: 0; }
+.logo-band-stage canvas { display: block; width: 100%; height: 100%; }
+
 /* ─── Buttons ─── */
 
 .btn-accent {

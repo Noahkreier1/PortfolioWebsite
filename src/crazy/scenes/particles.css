@@ -1,8 +1,8 @@
 /* Particles: Alpennacht in dunklem Petrol. Die Bühne klebt, die Texte rasten per CSS nacheinander ein,
    das Skript blendet sie nur. Ohne Skript bleiben alle Texte lesbar. */
 .cz-particles {
-  --slot: 17lvh;
-  height: 430lvh;
+  --slot: calc(var(--lvh) * 17);
+  height: calc(var(--lvh) * 430);
   background: #04161d;
   color: #F2FBFB;
   touch-action: pan-y;
@@ -10,7 +10,7 @@
 .cz-particles-stage {
   position: sticky;
   top: 0;
-  height: 100lvh;
+  height: calc(var(--lvh) * 100);
   overflow: hidden;
   background: linear-gradient(#020e13, #041a21);
 }
@@ -29,16 +29,16 @@
   pointer-events: none;
 }
 /* Anteile am Scrollweg (330lvh), siehe MORPH in engine.js */
-.cz-particles-leg:nth-child(1) { height: 80lvh; }
-.cz-particles-leg:nth-child(2) { height: 110lvh; }
-.cz-particles-leg:nth-child(3) { height: 110lvh; }
-.cz-particles-leg:nth-child(4) { height: calc(130lvh - var(--slot)); }
+.cz-particles-leg:nth-child(1) { height: calc(var(--lvh) * 80); }
+.cz-particles-leg:nth-child(2) { height: calc(var(--lvh) * 110); }
+.cz-particles-leg:nth-child(3) { height: calc(var(--lvh) * 110); }
+.cz-particles-leg:nth-child(4) { height: calc(calc(var(--lvh) * 130) - var(--slot)); }
 .cz-particles-step { position: sticky; top: var(--slot); }
 .cz-particles-title { max-width: 6.2em; font-size: clamp(2.75rem, 6.7vw, 7.25rem); }
 .cz-particles-text { margin-top: clamp(14px, 2vw, 28px); color: #C4DEE2; text-wrap: balance; }
 
 @media (max-aspect-ratio: 1/1) {
-  .cz-particles { --slot: max(88px, 11lvh); }
+  .cz-particles { --slot: max(88px, calc(var(--lvh) * 11)); }
   .cz-particles-title { font-size: clamp(2.5rem, 12.4vw, 6.5rem); }
   .cz-particles-text { max-width: 30ch; }
 }

@@ -1,9 +1,9 @@
 /* Fluid: die Bühne klebt kurz, damit Zeit zum Rühren bleibt */
-.cz-fluid { height: 130lvh; background: var(--cz-ink); color: #fff; }
+.cz-fluid { height: calc(var(--lvh) * 130); background: var(--cz-ink); color: #fff; }
 .cz-fluid-stage {
   position: sticky;
   top: 0;
-  height: 100lvh;
+  height: calc(var(--lvh) * 100);
   min-height: 440px;
   overflow: hidden;
   touch-action: pan-y;
@@ -19,7 +19,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-block: clamp(84px, 11svh, 120px) max(28px, 4svh);
+  padding-block: clamp(84px, 11svh, 120px) calc(var(--cz-bar) + max(28px, 4svh));
 }
 .cz-fluid-title {
   margin: auto 0;
@@ -43,7 +43,7 @@
   .cz-fluid-copy { max-width: 30ch; text-wrap: balance; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cz-fluid { height: 100lvh; min-height: 440px; }
+  .cz-fluid { height: calc(var(--lvh) * 100); min-height: 440px; }
   .cz-fluid-move { display: none; }
   .cz-fluid-still { display: inline; }
 }
@@ -62,6 +62,6 @@
 /* Telefon quer: Titel unter der Kopfzeile */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .cz-fluid-stage { min-height: 300px; }
-  .cz-fluid-body { padding-block: 66px 18px; }
+  .cz-fluid-body { padding-block: 66px calc(var(--cz-bar) + 18px); }
   .cz-fluid-title { font-size: min(24vw, 33svh); }
 }

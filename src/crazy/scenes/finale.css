@@ -1,5 +1,5 @@
-.cz-finale { height: 100lvh; min-height: 640px; background: var(--cz-red); overflow: hidden; touch-action: pan-y; }
-.cz-finale-stage { position: absolute; inset: 0; }
+.cz-finale { height: calc(var(--lvh) * 100); min-height: 640px; background: var(--cz-red); overflow: hidden; touch-action: pan-y; }
+.cz-finale-stage { position: absolute; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .cz-finale-stage canvas { width: 100%; height: 100%; }
 .cz-finale-copy { position: absolute; left: 0; bottom: 88px; width: min(56%, 900px); pointer-events: none; }
 .cz-finale-copy .cz-title { font-size: clamp(2.75rem, min(5.4vw, 10svh), 6.5rem); }

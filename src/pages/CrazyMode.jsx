@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../lib/usePageMeta'
 import { smoothScroll } from '../crazy/lib/smoothScroll'
+import { steadyHeight } from '../crazy/lib/steadyHeight'
 import Logo from '../components/Logo'
 import Opening from '../crazy/scenes/Opening'
 import Fluid from '../crazy/scenes/Fluid'
@@ -32,9 +33,10 @@ export default function CrazyMode() {
   useEffect(() => {
     const top = () => window.scrollTo({ top: 0, behavior: 'instant' })
     top()
+    const loose = steadyHeight(page.current)
     const release = smoothScroll()
     // Auch beim Verlassen: Sonst gleitet die nächste Seite sichtbar von ganz unten nach oben
-    return () => { release(); top() }
+    return () => { release(); loose(); top() }
   }, [])
 
   /* Kopfzeile und Browserleiste folgen der Welt, die gerade oben steht (data-tone="light" = helle Schrift).
