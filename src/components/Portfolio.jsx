@@ -13,7 +13,7 @@ const projects = [
   },
   {
     name: 'Hikebeast',
-    description: 'Unser eigenes Produkt: eine Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, verkauft direkt über die Seite.',
+    description: 'Ein Projekt von uns: eine Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, verkauft direkt über die Seite.',
     metric: 'Über CHF 60’000 Umsatz in sechs Monaten',
     image: '/work/hikebeast-desktop.jpg',
     href: 'https://hikebeast.ch/map/',
@@ -21,7 +21,7 @@ const projects = [
   },
   {
     name: 'Cosac',
-    description: 'Leons eigene Marke für XXL-Sitzsäcke aus Memory-Schaum. In der Schweiz entworfen, verkauft über den eigenen Shop in die USA.',
+    description: 'Ein Projekt von uns: der Online-Shop für XXL-Sitzsäcke aus Memory-Schaum, in der Schweiz entworfen und in die USA verkauft.',
     metric: '4.7 von 5 Sternen aus 348 Kundenbewertungen',
     image: '/work/cosac-desktop.jpg',
     href: 'https://www.cosac.store',

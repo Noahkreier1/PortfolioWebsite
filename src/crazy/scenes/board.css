@@ -1,0 +1,31 @@
+/* Board: beginnt im Rot der ersten Welt, dann dreht sich die Tafel auf */
+.cz-board { height: calc(var(--lvh) * 330); background: var(--cz-red); }
+.cz-board-stage { position: sticky; top: 0; height: calc(var(--lvh) * 100); min-height: 300px; overflow: hidden; touch-action: pan-y; }
+.cz-board-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Das Wort steht als echter Text im HTML; sichtbar nur, wenn die Grafik fehlt */
+.cz-board-title { position: absolute; inset: 0; display: grid; place-content: center; font-size: 21vw; opacity: 0; }
+.cz-board-stage[data-failed] .cz-board-title { opacity: 1; }
+.cz-board-copy {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cz-bar) + max(24px, 3.5svh));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 48px);
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--cz-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+}
+.cz-board-touch { display: none; }
+@media (pointer: coarse) {
+  .cz-board { height: calc(var(--lvh) * 280); }
+  .cz-board-mouse { display: none; }
+  .cz-board-touch { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .cz-board { height: calc(var(--lvh) * 100); } .cz-board-copy { display: none; } }

@@ -1,6 +1,6 @@
 /* Ruhiges Scrollen mit Maus und Trackpad: Die Seite folgt dem Rad wie an einer gedämpften Feder und hat ein
    Höchsttempo. In ruhigen Strecken (Haltepunkte mit data-calm) führt jede Scrollbewegung genau zum nächsten Bild.
-   Finger (siehe crazy.css), Tastatur, Bildlaufleiste und «Bewegung reduzieren» bleiben beim Browser. */
+   Finger, Tastatur, Bildlaufleiste und «Bewegung reduzieren» bleiben beim Browser. */
 const SPEED = 1.9 // Bildschirmhöhen pro Sekunde
 const CALM = 0.85 // dasselbe in ruhigen Strecken
 const LEAD = 0.7 // so weit darf das Ziel vorauslaufen, in Bildschirmhöhen

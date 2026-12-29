@@ -144,11 +144,11 @@ export function createExploded({ el, reduced, coarse }) {
       const target = reduced ? 0.48 : trackProgress(track, el)
       if (prog === null || reduced) prog = target
       // Schwerer Lauf: kritisch gedämpfte Feder hinter dem Scrollen her
-      const k = coarse ? 7.5 : 15, steps = 4
+      const k = coarse ? 14 : 15, steps = 4
       for (let i = 0; i < steps; i++) {
         const d = dt / steps
         // Höchsttempo: Auch bei einem schnellen Wisch bleibt jede Schicht erkennbar
-        vel = clamp(vel + ((target - prog) * k * k - 2 * k * vel) * d, coarse ? -0.46 : -0.64, coarse ? 0.46 : 0.64)
+        vel = clamp(vel + ((target - prog) * k * k - 2 * k * vel) * d, coarse ? -1.1 : -0.64, coarse ? 1.1 : 0.64)
         prog += vel * d
       }
       const p = prog

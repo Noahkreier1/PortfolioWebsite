@@ -28,8 +28,8 @@ Für kleine und mittlere Unternehmen in der Schweiz, die eine neue Webseite brau
 ## Referenzprojekte
 
 - **InspireDay** (Eventveranstalter, Zürich): Webseite für eine Konferenz für Persönlichkeitsentwicklung im Volkshaus Zürich. Über 1'000 verkaufte Tickets über fünf Events seit dem Relaunch. Case Study: https://www.zurio.ch/referenzen/inspireday
-- **Hikebeast** (eigenes Produkt von Zurio): Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, direkt über die Seite verkauft, über CHF 60'000 Umsatz in sechs Monaten. https://hikebeast.ch
-- **Cosac** (E-Commerce, eigene Marke von Leon Helg): Online-Shop für XXL-Sitzsäcke aus Memory-Schaum, in der Schweiz entworfen und in die USA verkauft. https://www.cosac.store
+- **Hikebeast** (Projekt von Zurio): Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, direkt über die Seite verkauft, über CHF 60'000 Umsatz in sechs Monaten. https://hikebeast.ch
+- **Cosac** (E-Commerce, Projekt von Zurio): Online-Shop für XXL-Sitzsäcke aus Memory-Schaum, in der Schweiz entworfen und in die USA verkauft. https://www.cosac.store
 - **Driven Co.** (E-Commerce, Schweiz): Streetwear-Marke mit limitierten Drops, über 400 verkaufte Einheiten in zwei Drops. https://www.driven-co.ch
 
 ## Kundenstimme
@@ -38,7 +38,7 @@ Für kleine und mittlere Unternehmen in der Schweiz, die eine neue Webseite brau
 
 ## Team
 
-Noah Kreier (Beratung, Marke und Umsetzung) und Leon Helg (Entwicklung und Produkt), beide ausgebildete Applikationsentwickler EFZ, mit Sitz in Winterthur.
+Noah Kreier (Beratung, Marke und Umsetzung) und Leon Helg (Entwicklung und Produkt), beide ausgebildete Applikationsentwickler EFZ, mit Sitz in Winterthur. Beide haben die Informatikmittelschule in Frauenfeld besucht; seither begeistern sie sich für Informatik und Webdesign.
 
 ## Kontakt und Standort
 

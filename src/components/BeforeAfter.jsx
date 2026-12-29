@@ -16,7 +16,7 @@ const CHANGES = [
    Zum Schluss misst der Besucher sein eigenes «Vorher» (Website-Check). */
 export default function BeforeAfter() {
   return (
-    <section id="vorher-nachher" className="section" style={{ background: 'var(--color-bg)', paddingTop: 'clamp(96px, 10vw, 128px)', paddingBottom: 0 }}>
+    <section id="vorher-nachher" className="section" style={{ background: 'var(--color-bg)', paddingBlock: 'clamp(96px, 10vw, 128px)' }}>
       <div className="container-page">
         <SectionIndex n="02" label="Vorher / Nachher" />
         <div className="section-head">

@@ -65,3 +65,6 @@
   .cz-fluid-body { padding-block: 66px calc(var(--cz-bar) + 18px); }
   .cz-fluid-title { font-size: min(24vw, 33svh); }
 }
+
+/* Finger: keine Strecke, in der sich beim Scrollen nichts tut */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) { .cz-fluid { height: calc(var(--lvh) * 100); } }

@@ -36,7 +36,7 @@ export default function Particles() {
           )
         })}
       </div>
-      <Stops at={[0, 110, 220, 330]} calm />
+      <Stops at={[0, 110, 220, 330]} />
     </section>
   )
 }

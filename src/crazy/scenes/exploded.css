@@ -133,3 +133,6 @@
   .cz-exploded { height: calc(var(--lvh) * 100); }
   .cz-exploded-steam path { animation: none; opacity: 0.6; }
 }
+
+/* Finger: keine Strecke, in der sich beim Scrollen nichts tut */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) { .cz-exploded { height: calc(var(--lvh) * 330); } }

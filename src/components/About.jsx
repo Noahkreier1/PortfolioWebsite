@@ -7,6 +7,8 @@ const team = [
     role: 'Beratung, Marke & Umsetzung',
     initials: 'NK',
     photo: '/noah.jpg',
+    focus: 'center',
+    text: 'Hört zu, fragt nach und macht aus Ihrem Angebot einen Auftritt, der zu Ihnen passt.',
     expertise: ['Verkauf & Beratung', 'Markenaufbau', 'Webentwicklung', 'Inhalte & Texte'],
   },
   {
@@ -14,21 +16,16 @@ const team = [
     role: 'Entwicklung & Produkt',
     initials: 'LH',
     photo: '/leon.jpg',
+    focus: 'center 30%',
+    text: 'Programmiert Ihre Seite von Hand und sorgt dafür, dass sie schnell lädt und auf jedem Gerät sitzt.',
     expertise: ['Webentwicklung', 'Inhalte & Texte', 'Markenaufbau'],
   },
 ]
 
-function Avatar({ member }) {
+function Portrait({ member }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div
-      style={{
-        width: 96, height: 96, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-        background: 'var(--color-bg)', color: 'var(--color-text-muted)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontWeight: 700, fontSize: 22,
-      }}
-    >
+    <div className="about-portrait">
       {failed ? (
         member.initials
       ) : (
@@ -37,12 +34,12 @@ function Avatar({ member }) {
           <img
             src={member.photo}
             alt={`${member.name}, ${member.role} bei Zurio`}
-            width="96"
-            height="96"
+            width="176"
+            height="220"
             loading="lazy"
             decoding="async"
             onError={() => setFailed(true)}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+            style={{ objectPosition: member.focus }}
           />
         </picture>
       )}
@@ -52,43 +49,48 @@ function Avatar({ member }) {
 
 export default function About() {
   return (
-    <section id="about" className="section" style={{ background: 'var(--color-bg)' }}>
+    <section id="about" className="section" style={{ background: 'var(--color-bg-soft)' }}>
       <div className="container-page">
-        <SectionIndex n="05" label="Über uns" />
-        <div className="section-head">
+        <SectionIndex n="03" label="Über uns" />
+
+        <div className="about-intro">
           <h2 className="font-display h-section">Wer Ihre Webseite baut</h2>
-          <p className="lead">
-            Hinter Zurio stehen Noah Kreier und Leon Helg aus Winterthur, beide ausgebildete
-            Applikationsentwickler EFZ. Vom ersten Gespräch bis nach dem Launch sprechen Sie mit den
-            zwei Leuten, die Ihre Seite entwerfen und programmieren.
-          </p>
+          <div>
+            <p className="about-story">
+              Wir sind Noah und Leon. Angefangen hat alles an der Informatikmittelschule in
+              Frauenfeld: Dort hat uns die Faszination für Informatik und Webdesign gepackt, und sie
+              hat uns bis heute nicht losgelassen.
+            </p>
+            <p className="lead">
+              Wir freuen uns noch immer über sauberen Code, über Schrift, die genau richtig sitzt, und
+              über den Moment, in dem aus einer leeren Seite ein fertiger Auftritt wird. Beide sind wir
+              ausgebildete Applikationsentwickler EFZ. Und weil wir zu zweit sind, sprechen Sie vom
+              ersten Gespräch bis nach dem Launch immer mit den Leuten, die Ihre Seite auch bauen.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {team.map((m) => (
-            <article
-              key={m.name}
-              style={{ background: 'var(--color-bg-soft)', borderRadius: 'var(--radius)', padding: 'clamp(32px, 4vw, 48px)', display: 'flex', flexDirection: 'column', gap: 32 }}
-            >
-              <div className="flex items-center gap-6">
-                <Avatar member={m} />
-                <div>
-                  <h3 className="font-display" style={{ fontSize: '1.625rem', lineHeight: 1.2, color: 'var(--color-text)', marginBottom: 4 }}>
-                    {m.name}
-                  </h3>
-                  <p style={{ fontSize: 15, color: 'var(--color-text-muted)' }}>{m.role}</p>
-                </div>
+            <article key={m.name} className="about-card">
+              <Portrait member={m} />
+              <div>
+                <h3 className="font-display" style={{ fontSize: '1.625rem', lineHeight: 1.2, color: 'var(--color-text)', marginBottom: 4 }}>
+                  {m.name}
+                </h3>
+                <p style={{ fontSize: 15, color: 'var(--color-accent-ink)' }}>{m.role}</p>
+                <p style={{ marginTop: 16, color: 'var(--color-text-muted)' }}>{m.text}</p>
+                <ul className="flex flex-wrap gap-2" style={{ listStyle: 'none', marginTop: 20 }}>
+                  {m.expertise.map((skill) => (
+                    <li
+                      key={skill}
+                      style={{ fontSize: 13, color: 'var(--color-text-muted)', background: 'var(--color-bg-soft)', borderRadius: 'var(--radius-sm)', padding: '5px 12px', whiteSpace: 'nowrap' }}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-wrap gap-2" style={{ listStyle: 'none' }}>
-                {m.expertise.map((skill) => (
-                  <li
-                    key={skill}
-                    style={{ fontSize: 13, color: 'var(--color-text-muted)', background: 'var(--color-bg)', borderRadius: 'var(--radius-sm)', padding: '6px 14px', whiteSpace: 'nowrap' }}
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>

@@ -181,7 +181,7 @@ export default function Pricing() {
   return (
     <section id="preis" className="section" style={{ background: 'var(--color-bg-soft)' }}>
       <div className="container-page">
-        <SectionIndex n="04" label="Preise" />
+        <SectionIndex n="05" label="Preise" />
         <div className="section-head">
           <h2 className="font-display h-section">Was Ihre Webseite kostet</h2>
           <p className="lead">

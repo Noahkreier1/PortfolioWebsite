@@ -86,3 +86,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cz-gravity-flip, .cz-gravity-flip svg { transition: none; }
 }
+
+/* Finger: keine Strecke, in der sich beim Scrollen nichts tut */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) { .cz-gravity { height: calc(var(--lvh) * 100); } }

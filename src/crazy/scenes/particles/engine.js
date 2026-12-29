@@ -291,7 +291,7 @@ export async function createParticles({ el, track, steps, reduced, coarse, dpr }
 
       let goal = 0
       for (const [a, b] of MORPH) goal += reduced ? (p > (a + b) / 2 ? 1 : 0) : clamp((p - a) / (b - a))
-      s = s < 0 || reduced ? goal : s + clamp(damp(s, goal, 7, dt) - s, -0.75 * dt, 0.75 * dt)
+      s = s < 0 || reduced ? goal : s + clamp(damp(s, goal, coarse ? 11 : 7, dt) - s, -(coarse ? 1.8 : 0.75) * dt, (coarse ? 1.8 : 0.75) * dt)
       if (Math.abs(s - goal) < 0.0005) s = goal
       const seg = Math.min(2, Math.floor(s)), f = s - seg
       const time_ = reduced ? 2 : time

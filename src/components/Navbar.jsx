@@ -6,9 +6,9 @@ import Logo from './Logo'
 
 const links = [
   { label: 'Referenzen', anchor: '#work' },
+  { label: 'Über uns', anchor: '#about' },
   { label: 'Ablauf', anchor: '#process' },
   { label: 'Preise', anchor: '#preis' },
-  { label: 'Über uns', anchor: '#about' },
   { label: 'FAQ', anchor: '#faq' },
 ]
 
@@ -26,20 +26,6 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  // Im Preisrechner und im Kontakt gibt es eigene CTAs, dort braucht der Header keinen zweiten
-  const [inConversion, setInConversion] = useState(false)
-  useEffect(() => {
-    const targets = ['preis', 'contact'].map((id) => document.getElementById(id)).filter(Boolean)
-    if (!targets.length) return
-    const visible = new Set()
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)))
-      setInConversion(visible.size > 0)
-    }, { rootMargin: '-64px 0px 0px 0px' })
-    targets.forEach((t) => io.observe(t))
-    return () => io.disconnect()
-  }, [pathname])
 
   const toggleRef = useRef(null)
   const menuRef = useRef(null)
@@ -114,7 +100,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           {/* Handy: nach dem ersten Scrollen bleibt die Hauptaktion im Header erreichbar */}
-          {scrolled && !menuOpen && !inConversion && (
+          {scrolled && !menuOpen && (
             <a
               href={navHref('#contact')}
               className="md:hidden inline-flex items-center pressable appear"
@@ -126,10 +112,7 @@ export default function Navbar() {
           <a
             href={navHref('#contact')}
             className="hidden md:inline-flex items-center pressable"
-            // Im Preisrechner und im Kontakt gibt es eigene CTAs: dort tritt der Header-Button zurück
-            aria-hidden={inConversion || undefined}
-            tabIndex={inConversion ? -1 : undefined}
-            style={{ background: 'var(--color-accent)', color: 'var(--color-bg)', fontWeight: 500, fontSize: 14, padding: '10px 20px', borderRadius: 'var(--radius-sm)', opacity: inConversion ? 0 : 1, pointerEvents: inConversion ? 'none' : 'auto', transition: 'opacity 240ms var(--ease-out), transform 160ms var(--ease-out)' }}
+            style={{ background: 'var(--color-accent)', color: 'var(--color-bg)', fontWeight: 500, fontSize: 14, padding: '10px 20px', borderRadius: 'var(--radius-sm)', transition: 'transform 160ms var(--ease-out)' }}
           >
             Erstgespräch anfragen
           </a>

@@ -48,7 +48,6 @@ vec3 studio(vec3 d, float w){
   // Lichtstreifen, der alle paar Sekunden über das Metall wandert
   float run = mix(-2.2, 2.2, fract(uTime / 8.));
   float glint = smoothstep(.085 + w, .0, abs(d.x + d.y * .45 - run)) * smoothstep(-.1, .4, d.z);
-#if KIND == 0
   float y = d.y + .20 + .05 * sin(d.x * 2.6 + .6);
   vec3 low = mix(vec3(.050,.006,.008), vec3(.74,.060,.038), smoothstep(-.04, -.62, y));
   low = mix(low, vec3(.30,.016,.014), smoothstep(-.72, -1.1, y));
@@ -64,20 +63,7 @@ vec3 studio(vec3 d, float w){
   c += vec3(1.1,1.08,1.15) * panel(d, vec3(-.96,.05,.30), vec2(.16,.62), w + .05);
   c += vec3(1.7,.42,.26) * panel(d, vec3(.15,-.88,.46), vec2(.62,.10), w + .06);
   c += vec3(1.5) * glint;
-#else
-  vec3 c = mix(vec3(.010,.007,.008), vec3(.115,.085,.088), smoothstep(-.3, .9, d.y));
-  c += vec3(8.5,8.2,8.) * panel(d, vec3(-.58,.72,.50), vec2(.40,.17), w);
-  c += vec3(4.6,4.2,4.1) * panel(d, vec3(.80,.18,.55), vec2(.055,.85), w);
-  c += vec3(2.6,.85,.55) * panel(d, vec3(.2,-.85,.5), vec2(.55,.09), w + .06);
-  c += vec3(1.4,.9,.8) * panel(d, vec3(-.9,-.1,-.35), vec2(.2,.8), w + .1);
-  c += vec3(1.6) * glint;
-#endif
   return c;
-}
-vec3 lacquer(vec3 n, float open){
-  float key = max(dot(n, normalize(vec3(-.55, .75, .55))) * .72 + .28, 0.);
-  float low = max(dot(n, normalize(vec3(.3, -.8, .4))), 0.);
-  return vec3(.56,.012,.007) * (key * key * .95 + .05) * open + vec3(.20,.010,.003) * low * open;
 }
 void main(){
   vec3 V = normalize(vWP - cameraPosition);
@@ -112,24 +98,18 @@ void main(){
     R2 = normalize(mat3(uM) * reflect(r, g));
   }
 #endif
-#if KIND == 0
   vec3 direct = studio(R, w);
   vec3 c = mix(direct, studio(R2, w + .12) * vec3(.80,.77,.80), hit);
   c *= vec3(.965,.96,.985) * mix(.42, 1., open);
   // Hauch von Farbe im flachen Winkel, wie bei bedampfter Folie
   c *= 1. + .10 * fres * vec3(.2, -.1, .6);
-#else
-  vec3 refl = mix(studio(R, w), lacquer(N2, .6) + studio(R2, w + .05) * .06, hit);
-  float F = .075 + .80 * fres;
-  vec3 c = lacquer(N, open * open * .8 + .2) * (1. - F) + refl * F * mix(.4, 1., open) + studio(R, .30) * vec3(.10,.006,.004) * open;
-#endif
   float m = max(c.r, max(c.g, c.b));
   // Wurzel: So reichen 8 Bit pro Kanal, und das Glätten kostet nur halb so viel
   gl_FragColor = vec4(sqrt(max(c, 0.) / (1. + m)), 1.);
 }`
 
-export function balloonMaterial(THREE, kind, shared, coarse, letter) {
-  const defines = { KIND: kind }
+export function balloonMaterial(THREE, shared, coarse, letter) {
+  const defines = {}
   const uniforms = { uTime: shared.uTime, uPointer: shared.uPointer }
   if (letter) {
     defines.SELF = 1

@@ -5,9 +5,9 @@ import { handleLogoClick } from '../lib/scrollToTop'
 
 const navLinks = [
   { label: 'Referenzen', href: '/#work' },
+  { label: 'Über uns', href: '/#about' },
   { label: 'Ablauf', href: '/#process' },
   { label: 'Preise', href: '/#preis' },
-  { label: 'Über uns', href: '/#about' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Kontakt', href: '/#contact' },
 ]

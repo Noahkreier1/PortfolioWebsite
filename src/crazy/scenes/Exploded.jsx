@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import Stops from '../lib/Stops'
 import { useScene } from '../lib/useScene'
 import Logo from '../../components/Logo'
 import { BOX, ITEM, LAYERS, PAGE } from './exploded/layout'
@@ -177,7 +176,6 @@ export default function Exploded() {
           </p>
         </div>
       </div>
-      <Stops at={[300]} />
     </section>
   )
 }

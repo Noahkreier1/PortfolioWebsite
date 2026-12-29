@@ -86,49 +86,39 @@ export default function Gravity() {
     }
     const release = (id) => { scene?.world.release(id) }
 
-    // Maus und Stift
+    /* Der Browser entscheidet, was ein Finger will (touch-action: pan-y): Senkrecht scrollt er immer sofort,
+       auch über einer Form. Wer seitlich zieht, hat die Form in der Hand. Antippen lässt sie hüpfen. */
+    const waiting = new Map()
     const down = (e) => {
-      if (e.pointerType === 'touch' || e.button !== 0) return
-      if (take('p', e, 0)) { canvas.setPointerCapture(e.pointerId); el.dataset.cursor = 'grabbing'; e.preventDefault() }
+      if (e.button !== 0) return
+      if (e.pointerType === 'touch') { waiting.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY }); return }
+      if (take(e.pointerId, e, 0)) { canvas.setPointerCapture(e.pointerId); el.dataset.cursor = 'grabbing'; e.preventDefault() }
     }
     const move = (e) => {
-      if (e.pointerType === 'touch' || !scene) return
-      const [x, y] = local(e)
-      if (scene.world.grabs.has('p')) scene.world.drag('p', x, y)
-      else el.dataset.cursor = scene.world.hit(x, y) ? 'grab' : ''
-    }
-    const drop = (e) => { if (e.pointerType !== 'touch') { release('p'); el.dataset.cursor = '' } }
-
-    /* Finger: Ein schneller Wisch nach oben oder unten scrollt immer, auch über einer Form.
-       Wer kurz hält oder seitlich zieht, hat sie in der Hand. */
-    const waiting = new Map()
-    const touchDown = (e) => {
-      for (const t of e.changedTouches) {
-        if (!scene?.world.hit(...local(t), 8)) continue
-        const id = t.identifier, at = { clientX: t.clientX, clientY: t.clientY }
-        waiting.set(id, { at, timer: setTimeout(() => { waiting.delete(id); take(id, at, 8) }, 110) })
-      }
-    }
-    const touchMove = (e) => {
       if (!scene) return
-      let held = false
-      for (const t of e.changedTouches) {
-        const id = t.identifier, w = waiting.get(id)
-        if (w) {
-          clearTimeout(w.timer); waiting.delete(id)
-          const dx = Math.abs(t.clientX - w.at.clientX), dy = Math.abs(t.clientY - w.at.clientY)
-          if (dy > dx * 1.2) continue
-          take(id, w.at, 8)
-        }
-        if (scene.world.grabs.has(id)) { scene.world.drag(id, ...local(t)); held = true }
+      const id = e.pointerId, from = waiting.get(id)
+      if (from) {
+        const dx = Math.abs(e.clientX - from.clientX), dy = Math.abs(e.clientY - from.clientY)
+        if (Math.max(dx, dy) < 5) return
+        waiting.delete(id)
+        if (dx > dy) take(id, from, 10)
       }
-      if (held && e.cancelable) e.preventDefault()
+      const [x, y] = local(e)
+      if (scene.world.grabs.has(id)) scene.world.drag(id, x, y)
+      else if (e.pointerType !== 'touch') el.dataset.cursor = scene.world.hit(x, y) ? 'grab' : ''
     }
-    const touchUp = (e) => {
-      for (const t of e.changedTouches) {
-        clearTimeout(waiting.get(t.identifier)?.timer); waiting.delete(t.identifier)
-        release(t.identifier)
-      }
+    const drop = (e) => {
+      const tap = waiting.get(e.pointerId)
+      waiting.delete(e.pointerId)
+      release(e.pointerId)
+      el.dataset.cursor = ''
+      if (!tap || e.type !== 'pointerup' || !scene || still.matches) return
+      const { world } = scene, b = world.hit(...local(e), 10)
+      if (!b) return
+      touched = true
+      b.vy = -world.dir * Math.sqrt(2 * world.gravity * world.height * 0.22)
+      b.w = e.clientX > window.innerWidth / 2 ? -3 : 3
+      world.wake()
     }
 
     const turn = () => {
@@ -144,10 +134,6 @@ export default function Gravity() {
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerup', drop)
     canvas.addEventListener('pointercancel', drop)
-    canvas.addEventListener('touchstart', touchDown, { passive: true })
-    canvas.addEventListener('touchmove', touchMove, { passive: false })
-    canvas.addEventListener('touchend', touchUp)
-    canvas.addEventListener('touchcancel', touchUp)
     button.addEventListener('click', turn)
 
     return {
@@ -190,7 +176,6 @@ export default function Gravity() {
       },
       destroy() {
         cancelAnimationFrame(own)
-        waiting.forEach((w) => clearTimeout(w.timer))
         button.removeEventListener('click', turn)
         canvas.remove()
         scene = null

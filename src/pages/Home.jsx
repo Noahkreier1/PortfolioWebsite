@@ -34,10 +34,10 @@ export default function Home() {
         <Hero />
         <Portfolio />
         <BeforeAfter />
+        <About />
         <Process />
         <LogoBand />
         <Pricing />
-        <About />
         <FAQ />
         <Contact />
       </main>
