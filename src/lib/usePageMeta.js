@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'Zurio – Webagentur Winterthur | Fixpreis, in 2 Wochen online'
+/* Startseite: einzige Quelle für Titel und Beschreibung. scripts/prerender.js schreibt
+   beides in den HTML-Kopf, damit HTML und Browser nie verschiedene Titel zeigen. */
+const DEFAULT_TITLE = 'Zurio – Webdesign Winterthur: Webseiten zum Fixpreis'
 const DEFAULT_DESCRIPTION =
-  'Webseiten für Schweizer KMU aus Winterthur: individuell gestaltet und programmiert, zum verbindlichen Fixpreis und in ein bis zwei Wochen online.'
+  'Zurio ist ein Webstudio aus Winterthur. Wir gestalten und programmieren Webseiten für Schweizer KMU: Fixpreis ab CHF 700, meist in ein bis zwei Wochen online.'
 
 /* Beim Vorrendern (ohne Browser) gemerkt und von scripts/prerender.js in den
    HTML-Kopf der jeweiligen Seite geschrieben */
@@ -15,13 +17,13 @@ export function takeServerMeta() {
 
 /* Setzt Titel und Meta-Description pro Seite: im vorgerenderten HTML und beim Seitenwechsel im Browser */
 export function usePageMeta(title, description) {
+  const fullTitle = title ? `${title} · Zurio` : DEFAULT_TITLE
+  const fullDescription = description || DEFAULT_DESCRIPTION
   if (typeof document === 'undefined') {
-    serverMeta = { title: title ? `${title} · Zurio` : null, description: description || DEFAULT_DESCRIPTION }
+    serverMeta = { title: fullTitle, name: title || null, description: fullDescription }
   }
   useEffect(() => {
-    document.title = title ? `${title} · Zurio` : DEFAULT_TITLE
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', description || DEFAULT_DESCRIPTION)
-  }, [title, description])
+    document.title = fullTitle
+    document.querySelector('meta[name="description"]')?.setAttribute('content', fullDescription)
+  }, [fullTitle, fullDescription])
 }

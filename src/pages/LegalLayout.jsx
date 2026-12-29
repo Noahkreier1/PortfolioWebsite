@@ -4,8 +4,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { usePageMeta } from '../lib/usePageMeta'
 
-export default function LegalLayout({ title, lastUpdated, children }) {
-  usePageMeta(title)
+export default function LegalLayout({ title, description, lastUpdated, children }) {
+  usePageMeta(title, description)
   useEffect(() => { window.scrollTo(0, 0) }, [title])
 
   return (

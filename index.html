@@ -3,41 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zurio – Webdesign &amp; Webentwicklung für Schweizer KMU | Winterthur</title>
-    <meta name="description" content="Zurio ist ein Webstudio aus Winterthur: Webdesign und Webentwicklung für Schweizer KMU, zum verbindlichen Fixpreis und in ein bis zwei Wochen online." />
+    <title>Zurio – Webdesign Winterthur: Webseiten zum Fixpreis</title>
+    <meta name="description" content="Zurio ist ein Webstudio aus Winterthur. Wir gestalten und programmieren Webseiten für Schweizer KMU: Fixpreis ab CHF 700, meist in ein bis zwei Wochen online." />
     <meta name="theme-color" content="#FAFAF7" />
-    <link rel="canonical" href="https://zurio.ch/" />
+    <!-- Google zeigt ICO/PNG ab 48 px, Browser nehmen das SVG. Adressen nicht ändern. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://www.zurio.ch/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Zurio" />
-    <meta property="og:title" content="Zurio – Webdesign &amp; Webentwicklung für Schweizer KMU | Winterthur" />
-    <meta property="og:description" content="Webdesign und Webentwicklung für Schweizer KMU aus Winterthur: verbindlicher Fixpreis, online in ein bis zwei Wochen." />
-    <meta property="og:url" content="https://zurio.ch/" />
+    <meta property="og:title" content="Zurio – Webdesign Winterthur: Webseiten zum Fixpreis" />
+    <meta property="og:description" content="Zurio ist ein Webstudio aus Winterthur. Wir gestalten und programmieren Webseiten für Schweizer KMU: Fixpreis ab CHF 700, meist in ein bis zwei Wochen online." />
+    <meta property="og:url" content="https://www.zurio.ch/" />
     <meta property="og:locale" content="de_CH" />
-    <meta property="og:image" content="https://zurio.ch/og-image.jpg" />
+    <meta property="og:image" content="https://www.zurio.ch/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Zurio: Für Firmen, die den ersten Eindruck nicht dem Zufall überlassen." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Zurio – Webdesign &amp; Webentwicklung für Schweizer KMU" />
-    <meta name="twitter:description" content="Webstudio aus Winterthur: individuelles Webdesign und saubere Entwicklung, zum Fixpreis und in ein bis zwei Wochen online." />
-    <meta name="twitter:image" content="https://zurio.ch/og-image.jpg" />
+    <meta name="twitter:title" content="Zurio – Webdesign Winterthur: Webseiten zum Fixpreis" />
+    <meta name="twitter:description" content="Zurio ist ein Webstudio aus Winterthur. Wir gestalten und programmieren Webseiten für Schweizer KMU: Fixpreis ab CHF 700, meist in ein bis zwei Wochen online." />
+    <meta name="twitter:image" content="https://www.zurio.ch/og-image.jpg" />
+
+    <!-- Name der Website für die Google-Suche (nur auf der Startseite) -->
+    <script type="application/ld+json" data-home>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://www.zurio.ch/#website",
+      "name": "Zurio",
+      "alternateName": ["Zurio Webstudio", "zurio.ch"],
+      "url": "https://www.zurio.ch/",
+      "inLanguage": "de-CH",
+      "publisher": { "@id": "https://www.zurio.ch/#organization" }
+    }
+    </script>
 
     <!-- Wer wir sind, wo wir arbeiten, was wir anbieten -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "@id": "https://zurio.ch/#organization",
+      "@type": "Organization",
+      "@id": "https://www.zurio.ch/#organization",
       "name": "Zurio",
       "legalName": "Saftladen GmbH",
       "alternateName": "Zurio Webstudio",
       "description": "Zurio ist ein Webstudio aus Winterthur. Wir entwerfen und programmieren Webseiten für Schweizer KMU, zum verbindlichen Fixpreis und in ein bis zwei Wochen ab Auftrag.",
-      "url": "https://zurio.ch/",
+      "url": "https://www.zurio.ch/",
       "email": "hello@zurio.ch",
       "telephone": "+41 78 966 63 32",
-      "image": "https://zurio.ch/og-image.jpg",
-      "logo": "https://zurio.ch/logo.png",
-      "inLanguage": "de-CH",
+      "image": "https://www.zurio.ch/og-image.jpg",
+      "logo": { "@type": "ImageObject", "url": "https://www.zurio.ch/logo.png", "width": 512, "height": 512 },
       "vatID": "CHE-296.654.267",
       "address": {
         "@type": "PostalAddress",
@@ -47,13 +68,16 @@
         "addressRegion": "Zug",
         "addressCountry": "CH"
       },
+      "location": {
+        "@type": "Place",
+        "name": "Zurio Winterthur",
+        "address": { "@type": "PostalAddress", "addressLocality": "Winterthur", "addressRegion": "Zürich", "addressCountry": "CH" }
+      },
       "areaServed": [
         { "@type": "City", "name": "Winterthur" },
         { "@type": "City", "name": "Zürich" },
         { "@type": "Country", "name": "Schweiz" }
       ],
-      "priceRange": "CHF 700 - CHF 8000",
-      "currenciesAccepted": "CHF",
       "knowsLanguage": ["de-CH", "en"],
       "founder": [
         { "@type": "Person", "name": "Noah Kreier", "jobTitle": "Beratung, Marke & Umsetzung" },
@@ -75,7 +99,7 @@
     </script>
 
     <!-- Referenzprojekte -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-home>
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
@@ -88,8 +112,8 @@
             "@type": "CreativeWork",
             "name": "InspireDay",
             "description": "Webseite für eine Konferenz für Persönlichkeitsentwicklung im Volkshaus Zürich. Über 1'000 verkaufte Tickets über fünf Events seit dem Relaunch.",
-            "url": "https://zurio.ch/referenzen/inspireday",
-            "creator": { "@id": "https://zurio.ch/#organization" },
+            "url": "https://www.zurio.ch/referenzen/inspireday",
+            "creator": { "@id": "https://www.zurio.ch/#organization" },
             "about": "Event-Webseite mit Ticketverkauf",
             "inLanguage": "de-CH"
           }
@@ -102,7 +126,7 @@
             "name": "Hikebeast",
             "description": "Eigenes Produkt von Zurio: Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, über CHF 60'000 Umsatz in sechs Monaten.",
             "url": "https://hikebeast.ch",
-            "creator": { "@id": "https://zurio.ch/#organization" },
+            "creator": { "@id": "https://www.zurio.ch/#organization" },
             "about": "Web-App mit Kartenansicht und Direktverkauf",
             "inLanguage": "de-CH"
           }
@@ -115,7 +139,7 @@
             "name": "Cosac",
             "url": "https://www.cosac.store",
             "description": "Online-Shop für XXL-Sitzsäcke aus Memory-Schaum, eigene Marke von Leon Helg. In der Schweiz entworfen, verkauft in die USA.",
-            "creator": { "@id": "https://zurio.ch/#organization" },
+            "creator": { "@id": "https://www.zurio.ch/#organization" },
             "about": "E-Commerce-Webseite",
             "inLanguage": "en-US"
           }
@@ -128,7 +152,7 @@
             "name": "Driven Co.",
             "description": "Schweizer Streetwear-Marke mit limitierten Drops. Über 400 verkaufte Einheiten in zwei Drops.",
             "url": "https://www.driven-co.ch",
-            "creator": { "@id": "https://zurio.ch/#organization" },
+            "creator": { "@id": "https://www.zurio.ch/#organization" },
             "about": "E-Commerce und Markenidentität",
             "inLanguage": "de-CH"
           }
@@ -137,59 +161,7 @@
     }
     </script>
 
-    <!-- Häufige Fragen; Inhalt identisch zu src/components/FAQ.jsx -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Was kostet eine Webseite bei Zurio?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Kleine Webseiten beginnen bei rund CHF 700. Die meisten Projekte liegen zwischen CHF 1'000 und CHF 5'000, grosse Shops mit Branding auch darüber. Nach dem Erstgespräch erhalten Sie eine Festofferte, und dieser Preis gilt." }
-        },
-        {
-          "@type": "Question",
-          "name": "Wie läuft das Erstgespräch ab?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sie schicken über das Formular auf zurio.ch eine kurze Anfrage, Zurio meldet sich innert 24 Stunden und schlägt Termine vor. Das Gespräch dauert rund 30 Minuten, ist kostenlos und unverbindlich. Direkt anrufen: 078 966 63 32." }
-        },
-        {
-          "@type": "Question",
-          "name": "Wie lange dauert es bis zum Launch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In der Regel ein bis zwei Wochen ab Auftrag. Grössere Projekte mit Shop oder vielen Seiten können etwas länger dauern. Den verbindlichen Termin nennen wir in der Offerte." }
-        },
-        {
-          "@type": "Question",
-          "name": "Wir haben schon eine Webseite. Lohnt sich ein Neuaufbau?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Kommt darauf an, was sie heute leistet. Wenn über die Seite kaum Anfragen kommen oder sie auf dem Handy schlecht funktioniert: meistens ja. Mit dem kostenlosen Website-Check auf zurio.ch/website-check lässt sich das messen." }
-        },
-        {
-          "@type": "Question",
-          "name": "Wem gehören Design, Code und Texte?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Ihnen. Mit der vollständigen Bezahlung erhalten Sie das zeitlich und örtlich unbeschränkte Nutzungsrecht an allem, was wir für Ihr Projekt erstellen. So steht es in unseren AGB." }
-        },
-        {
-          "@type": "Question",
-          "name": "Kann ich Inhalte später selbst anpassen?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Wenn Sie das möchten, bauen wir Ihre Seite so, dass Sie Texte und Bilder selbst pflegen können. Mit dem Wartungspaket sind kleine Anpassungen abgedeckt." }
-        },
-        {
-          "@type": "Question",
-          "name": "Was passiert nach dem Launch?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hosting und Domain sind im ersten Jahr inklusive. In den ersten 30 Tagen passen wir kostenlos an, was Ihnen noch nicht gefällt. Danach entscheiden Sie: Wartungspaket, einzelne Aufträge oder komplette Übergabe an Sie." }
-        },
-        {
-          "@type": "Question",
-          "name": "Wir haben keine Texte und keine Bilder. Geht das trotzdem?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Texte schreiben wir als Modul gleich mit. Für Bilder arbeiten wir mit Ihrem bestehenden Material oder mit hochwertigen Stockfotos, oder wir vermitteln bei Bedarf einen Fotografen." }
-        }
-      ]
-    }
-    </script>
 
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div id="root"></div>

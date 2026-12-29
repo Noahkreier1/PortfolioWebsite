@@ -18,8 +18,9 @@ export default function Hero() {
           </h1>
 
           <p className="lead" style={{ fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)', maxWidth: 640, marginBottom: 48 }}>
-            Wir entwerfen und programmieren Webseiten für Schweizer Unternehmen. Vom ersten Gespräch
-            bis zum Launch sprechen Sie mit den zwei Leuten, die Ihre Seite bauen.
+            Zurio ist Ihr Studio für Webdesign in Winterthur. Wir entwerfen und programmieren Webseiten
+            für Schweizer Unternehmen. Vom ersten Gespräch bis zum Launch sprechen Sie mit den zwei
+            Leuten, die Ihre Seite bauen.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10">

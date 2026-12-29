@@ -1,5 +1,5 @@
 # Zurio — Webdesign und Web-Entwicklung für Schweizer KMU, Winterthur
-# https://zurio.ch
+# https://www.zurio.ch
 
 # Klassische Suchmaschinen
 User-agent: Googlebot
@@ -61,4 +61,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://zurio.ch/sitemap.xml
+Sitemap: https://www.zurio.ch/sitemap.xml

@@ -1,45 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://zurio.ch/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.zurio.ch/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/referenzen/inspireday</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.zurio.ch/referenzen/inspireday</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/website-check</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.zurio.ch/website-check</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/crazy-mode</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://www.zurio.ch/crazy-mode</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/impressum</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://www.zurio.ch/impressum</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/datenschutz</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://www.zurio.ch/datenschutz</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://zurio.ch/agb</loc>
-    <lastmod>2026-09-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://www.zurio.ch/agb</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

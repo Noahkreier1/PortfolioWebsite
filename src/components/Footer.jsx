@@ -15,6 +15,7 @@ const navLinks = [
 const moreLinks = [
   { label: 'Case Study InspireDay', to: '/referenzen/inspireday' },
   { label: 'Website-Check', to: '/website-check' },
+  { label: 'Crazy Mode', to: '/crazy-mode' },
 ]
 
 const legalLinks = [

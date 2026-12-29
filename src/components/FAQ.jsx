@@ -1,7 +1,7 @@
 import SectionIndex from './SectionIndex'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { COMPANY } from '../data/company'
 
 const faqs = [
@@ -64,31 +64,29 @@ function FaqItem({ faq, index, open, onToggle }) {
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={`faq-button-${index}`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            style={{ overflow: 'hidden' }}
-          >
-            <div style={{ padding: '0 clamp(24px, 4vw, 36px) 32px', maxWidth: '68ch' }}>
-              <p style={{ color: 'var(--color-text-muted)' }}>{faq.a}</p>
-              {faq.link && (
-                faq.link.href ? (
-                  <a href={faq.link.href} className="btn-link" style={{ marginTop: 4 }}>{faq.link.label}</a>
-                ) : (
-                  <Link to={faq.link.to} className="btn-link" style={{ marginTop: 4 }}>{faq.link.label}</Link>
-                )
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Auch zugeklappte Antworten stehen im HTML, damit Suchmaschinen sie lesen können */}
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-labelledby={`faq-button-${index}`}
+        initial={false}
+        animate={open
+          ? { height: 'auto', opacity: 1, visibility: 'visible' }
+          : { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } }}
+        transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1], visibility: { duration: 0 } }}
+        style={{ overflow: 'hidden' }}
+      >
+        <div style={{ padding: '0 clamp(24px, 4vw, 36px) 32px', maxWidth: '68ch' }}>
+          <p style={{ color: 'var(--color-text-muted)' }}>{faq.a}</p>
+          {faq.link && (
+            faq.link.href ? (
+              <a href={faq.link.href} className="btn-link" style={{ marginTop: 4 }}>{faq.link.label}</a>
+            ) : (
+              <Link to={faq.link.to} className="btn-link" style={{ marginTop: 4 }}>{faq.link.label}</Link>
+            )
+          )}
+        </div>
+      </motion.div>
     </div>
   )
 }

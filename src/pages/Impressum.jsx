@@ -3,7 +3,7 @@ import { COMPANY } from '../data/company'
 
 export default function Impressum() {
   return (
-    <LegalLayout title="Impressum" lastUpdated="September 2026">
+    <LegalLayout title="Impressum" description="Impressum von Zurio, Webstudio aus Winterthur: Kontakt, Rechtsträger Saftladen GmbH, Handelsregister und Haftungshinweise." lastUpdated="September 2026">
       <section>
         <h2>Angaben gemäss Art. 322 OR</h2>
         <p>{COMPANY.brand} ist eine Marke der {COMPANY.legalName}.</p>

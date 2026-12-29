@@ -9,6 +9,7 @@ const CrazyMode = lazy(() => import('./pages/CrazyMode'))
 const Impressum = lazy(() => import('./pages/Impressum'))
 const Datenschutz = lazy(() => import('./pages/Datenschutz'))
 const AGB = lazy(() => import('./pages/AGB'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 // Der Router kommt von aussen: BrowserRouter im Browser (main.jsx), StaticRouter beim Vorrendern
 export default function App() {
@@ -23,7 +24,7 @@ export default function App() {
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
         <Route path="/agb" element={<AGB />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
     </div>

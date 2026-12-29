@@ -27,7 +27,7 @@ Für kleine und mittlere Unternehmen in der Schweiz, die eine neue Webseite brau
 
 ## Referenzprojekte
 
-- **InspireDay** (Eventveranstalter, Zürich): Webseite für eine Konferenz für Persönlichkeitsentwicklung im Volkshaus Zürich. Über 1'000 verkaufte Tickets über fünf Events seit dem Relaunch. Case Study: https://zurio.ch/referenzen/inspireday
+- **InspireDay** (Eventveranstalter, Zürich): Webseite für eine Konferenz für Persönlichkeitsentwicklung im Volkshaus Zürich. Über 1'000 verkaufte Tickets über fünf Events seit dem Relaunch. Case Study: https://www.zurio.ch/referenzen/inspireday
 - **Hikebeast** (eigenes Produkt von Zurio): Web-App mit über 140 Wander- und Wildcamping-Spots in der Schweiz, direkt über die Seite verkauft, über CHF 60'000 Umsatz in sechs Monaten. https://hikebeast.ch
 - **Cosac** (E-Commerce, eigene Marke von Leon Helg): Online-Shop für XXL-Sitzsäcke aus Memory-Schaum, in der Schweiz entworfen und in die USA verkauft. https://www.cosac.store
 - **Driven Co.** (E-Commerce, Schweiz): Streetwear-Marke mit limitierten Drops, über 400 verkaufte Einheiten in zwei Drops. https://www.driven-co.ch
@@ -42,7 +42,7 @@ Noah Kreier (Beratung, Marke und Umsetzung) und Leon Helg (Entwicklung und Produ
 
 ## Kontakt und Standort
 
-- Webseite: https://zurio.ch
+- Webseite: https://www.zurio.ch
 - E-Mail: hello@zurio.ch
 - Telefon: +41 78 966 63 32
 - Arbeitsort: Winterthur, Kanton Zürich, Schweiz
@@ -51,12 +51,12 @@ Noah Kreier (Beratung, Marke und Umsetzung) und Leon Helg (Entwicklung und Produ
 
 ## Wichtige Seiten
 
-- [Startseite](https://zurio.ch/): Angebot, Referenzen, Ablauf, Preisrechner, Team, FAQ, Kontakt
-- [Case Study InspireDay](https://zurio.ch/referenzen/inspireday): Ausgangslage, Vorgehen und Resultat eines Projekts
-- [Website-Check](https://zurio.ch/website-check): kostenloses Werkzeug, das eine Webseite über Google PageSpeed Insights dreimal auf dem Handy misst und streng bewertet: Ladezeit, Bedienung auf dem Handy, Technik, Barrierefreiheit und Auffindbarkeit bei Google, mit rund 30 Prüfpunkten. Die Gesamtnote ist der Durchschnitt der fünf Bereiche.
-- [Impressum](https://zurio.ch/impressum)
-- [Datenschutzerklärung](https://zurio.ch/datenschutz)
-- [AGB](https://zurio.ch/agb)
+- [Startseite](https://www.zurio.ch/): Angebot, Referenzen, Ablauf, Preisrechner, Team, FAQ, Kontakt
+- [Case Study InspireDay](https://www.zurio.ch/referenzen/inspireday): Ausgangslage, Vorgehen und Resultat eines Projekts
+- [Website-Check](https://www.zurio.ch/website-check): kostenloses Werkzeug, das eine Webseite über Google PageSpeed Insights dreimal auf dem Handy misst und streng bewertet: Ladezeit, Bedienung auf dem Handy, Technik, Barrierefreiheit und Auffindbarkeit bei Google, mit rund 30 Prüfpunkten. Die Gesamtnote ist der Durchschnitt der fünf Bereiche.
+- [Impressum](https://www.zurio.ch/impressum)
+- [Datenschutzerklärung](https://www.zurio.ch/datenschutz)
+- [AGB](https://www.zurio.ch/agb)
 
 ## Häufige Fragen
 

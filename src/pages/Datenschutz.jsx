@@ -3,7 +3,7 @@ import { COMPANY } from '../data/company'
 
 export default function Datenschutz() {
   return (
-    <LegalLayout title="Datenschutzerklärung" lastUpdated="September 2026">
+    <LegalLayout title="Datenschutzerklärung" description="Welche Personendaten Zurio beim Besuch der Webseite, beim Kontaktformular und beim Website-Check bearbeitet, wozu und welche Rechte Sie haben." lastUpdated="September 2026">
       <section>
         <p>
           Diese Datenschutzerklärung erläutert, welche Personendaten wir bei der Nutzung dieser

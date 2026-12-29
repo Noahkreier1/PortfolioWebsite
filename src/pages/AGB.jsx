@@ -3,7 +3,7 @@ import { COMPANY } from '../data/company'
 
 export default function AGB() {
   return (
-    <LegalLayout title="Allgemeine Geschäftsbedingungen" lastUpdated="September 2026">
+    <LegalLayout title="Allgemeine Geschäftsbedingungen" description="Die AGB von Zurio für Webdesign und Webentwicklung: Offerte und Fixpreis, Zahlung, Abnahme, Nutzungsrechte, Haftung und Gerichtsstand." lastUpdated="September 2026">
       <section>
         <h2>1. Geltungsbereich</h2>
         <p>

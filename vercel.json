@@ -5,6 +5,11 @@
       "source": "/playground",
       "destination": "/playground/",
       "permanent": false
+    },
+    {
+      "source": "/:page(website-check|crazy-mode|impressum|datenschutz|agb|referenzen/inspireday)/",
+      "destination": "/:page",
+      "permanent": true
     }
   ],
   "headers": [
@@ -46,10 +51,6 @@
     {
       "source": "/agb",
       "destination": "/agb.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/"
     }
   ]
 }
