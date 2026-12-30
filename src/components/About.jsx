@@ -16,7 +16,7 @@ const team = [
     role: 'Entwicklung & Produkt',
     initials: 'LH',
     photo: '/leon.jpg',
-    focus: 'center 30%',
+    focus: 'center',
     text: 'Programmiert Ihre Seite von Hand und sorgt dafür, dass sie schnell lädt und auf jedem Gerät sitzt.',
     expertise: ['Webentwicklung', 'Inhalte & Texte', 'Markenaufbau'],
   },
